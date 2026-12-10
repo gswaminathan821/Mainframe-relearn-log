@@ -1,3 +1,7 @@
+## What is in this repository
+- **Proof of work** — a small program for each skill on my resume: [proof-of-work](proof-of-work/)
+- **Relearn log and glossary** — my dated study notes and terms in my own words, below.
+
 # Mainframe-relearn-log
     A working log of my return to Mainframe development - what I'm relearning, what I'm building, and where I'm headed.
 ## About me
