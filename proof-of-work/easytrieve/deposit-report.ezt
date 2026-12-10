@@ -1,0 +1,29 @@
+* DEPOSIT-REPORT - Easytrieve
+* Quick totals report over the same transaction file the COBOL
+* summary reads. At TCS I used Easytrieve for exactly this kind
+* of fast analysis and data-integrity reporting: when the
+* question is "what is in this file", Easytrieve answers it in
+* minutes instead of a full COBOL program.
+
+FILE TRANSIN
+  TR-ACCOUNT   1  10  A
+  TR-TYPE     11   1  A
+  TR-AMOUNT   12   9  P 2
+
+DEFINE WS-DEP-TOTAL   W  9  P 2
+DEFINE WS-WDR-TOTAL   W  9  P 2
+DEFINE WS-COUNT       W  7  N
+
+JOB INPUT TRANSIN
+  WS-COUNT = WS-COUNT + 1
+  IF TR-TYPE = 'D'
+    WS-DEP-TOTAL = WS-DEP-TOTAL + TR-AMOUNT
+  END-IF
+  IF TR-TYPE = 'W'
+    WS-WDR-TOTAL = WS-WDR-TOTAL + TR-AMOUNT
+  END-IF
+  PRINT DEPOSIT-REPORT
+
+REPORT DEPOSIT-REPORT SUMCTL NONE
+  TITLE 1 'DAILY DEPOSIT REPORT'
+  LINE TR-ACCOUNT TR-TYPE TR-AMOUNT
