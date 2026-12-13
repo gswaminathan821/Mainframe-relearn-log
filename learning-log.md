@@ -19,7 +19,7 @@ Data describes memory, and Procedure is the only one
 that runs.
 
 **Key points:**
-- READ uses the inside name from the SELECT, never the
+- READ uses the inside name from the SELECT, not the
   JCL DD name.
 - Every accumulator starts with VALUE 0; uninitialized
   fields hold whatever is in memory.
