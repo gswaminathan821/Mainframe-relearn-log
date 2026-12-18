@@ -1,0 +1,134 @@
+# Learning log
+
+Dated entries from my mainframe relearn, newest at the
+bottom. One entry per topic, in my own words.
+
+| Date | Topic | Proof |
+|---|---|---|
+| 2026-12-05 | IBM Z Xplore Concepts badge | Badge earned on Credly |
+| 2026-12-11 | COBOL divisions | Code-along exercises completed |
+| 2026-12-12 | Control break logic | Code-along exercises completed |
+| 2026-12-17 | Table search logic | Code-along exercises completed |
+| 2026-12-17 | Two-file matching logic | Code-along exercises completed |
+
+---
+
+## 2026-12-11 — COBOL divisions
+
+**What I learned:** A COBOL program has four divisions.
+Identification names it, Environment connects files,
+Data describes memory, and Procedure is the only one
+that runs.
+
+**Key points:**
+- READ uses the inside name from the SELECT, never the
+  JCL DD name.
+- Every accumulator starts with VALUE 0; uninitialized
+  fields hold whatever is in memory.
+- PERFORM returns to the caller; GO TO does not.
+
+**Keywords:** PROGRAM-ID, FILE-CONTROL, FD,
+WORKING-STORAGE, 88 level, OCCURS, PERFORM UNTIL,
+ON SIZE ERROR
+
+**Proof / practice:** Completed code-along exercises on
+all four divisions, predicting outputs and explaining
+the reasoning for each answer.
+
+**Next:** Control break, then table search and
+two-file matching.
+
+---
+
+## 2026-12-12 — Control break logic
+
+**What I learned:** A control break report prints a
+subtotal whenever the key field changes. The input must
+be sorted by the break key, so all records for one group
+arrive together.
+
+**Key points:**
+- Keep a save area for the current key and a subtotal;
+  accumulate while the key stays the same.
+- When the key changes: print the subtotal first, then
+  save the new key, then reset the subtotal to zero.
+  Order matters, or the subtotal gets the wrong label
+  or prints as zero.
+- The last group needs a final break after end of file,
+  or its subtotal never prints.
+- If the input is not sorted, the same group appears
+  several times and prints as separate subtotals.
+
+**Keywords:** control break, break key, save area,
+subtotal, grand total, final break, sorted input
+
+**Proof / practice:** Completed code-along exercises on
+control-break logic, predicting subtotal lines and
+explaining the final-break and unsorted-input cases.
+
+**Next:** Table search, then two-file matching.
+
+---
+
+## 2026-12-17 — Table search logic
+
+**What I learned:** A table search looks up a code in a
+table held in memory and returns the matching value, for
+example a branch code returning a branch name. The result
+and found flag must be reset before every lookup, or a
+failed search can return the previous record's answer.
+
+**Key points:**
+- SEARCH checks entries one by one; AT END handles the
+  code that is not in the table.
+- Without a reset, an unknown code can silently take the
+  last found value and post to the wrong branch.
+- SEARCH ALL is a binary search, so the table must be
+  sorted by the search key.
+
+**Keywords:** OCCURS, SEARCH, SEARCH ALL, WHEN, AT END,
+found flag, sorted table
+
+**Proof / practice:** Completed code-along exercises on
+table search, predicting lookup results for known and
+unknown codes and explaining the reset and sorted-table
+rules.
+
+**Next:** Two-file matching.
+
+---
+
+## 2026-12-17 — Two-file matching logic
+
+**What I learned:** Two-file matching compares a master
+file and a transaction file, both sorted by the same
+key, and advances whichever key is lower. Every record
+ends in one of three buckets: matched, master-only, or
+transaction-only.
+
+**Key points:**
+- Equal keys match; on a match, advance the transaction
+  first, because one master can have many transactions.
+- A master with no transaction is master-only, and a
+  transaction with no master is transaction-only. Both
+  are reported, never silently dropped.
+- A transaction with no master can mean a closed or new
+  account, a timing difference, or a keying error. It is
+  money with nowhere to go, so it goes to an exception
+  report for investigation.
+- Counts must reconcile: matched plus master-only plus
+  transaction-only accounts for every record read.
+
+**Keywords:** master file, transaction file, matching
+key, advance the lower key, master-only,
+transaction-only, exception report, reconcile
+
+**Proof / practice:** Completed code-along exercises on
+two-file matching, sorting sample master and transaction
+records into the three buckets and explaining the
+orphan-transaction case. This completes the three logic
+patterns: control break, table search, and two-file
+matching.
+
+**Next:** Solving program logic — predict the output,
+find the bug, and design logic aloud.
