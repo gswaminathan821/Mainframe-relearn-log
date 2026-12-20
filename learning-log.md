@@ -1,4 +1,4 @@
-# Learning log 
+# Learning log
 
 Dated entries from my mainframe relearn, newest at the
 bottom. One entry per topic, in my own words.
@@ -10,6 +10,7 @@ bottom. One entry per topic, in my own words.
 | 2026-12-12 | Control break logic | Code-along exercises completed |
 | 2026-12-17 | Table search logic | Code-along exercises completed |
 | 2026-12-17 | Two-file matching logic | Code-along exercises completed |
+| 2026-12-20 | IBM Z Xplore Advanced badge | Badge earned on Credly |
 
 ---
 
@@ -132,3 +133,33 @@ matching.
 
 **Next:** Solving program logic — predict the output,
 find the bug, and design logic aloud.
+
+---
+
+## 2026-12-20 — IBM Z Xplore Advanced badge
+
+**What I learned:** I completed five Advanced challenges on
+IBM Z Xplore: COBOL + HTML, PDS1, PDS2, USS2, and Zowe CLI
+with VSAM. The work was hands-on on a real z/OS system:
+partitioned data sets, UNIX System Services, VSAM files,
+COBOL serving HTML, and modern tooling through Zowe CLI.
+
+**Key points:**
+- PDS1 and PDS2: partitioned data sets, members, and how
+  source libraries are organized on z/OS.
+- USS2: working in UNIX System Services, files and shell
+  commands beside traditional data sets.
+- COBOL + HTML: a COBOL program producing HTML output,
+  mainframe logic reaching a browser.
+- Zowe CLI with VSAM: defining and working with VSAM
+  through modern command-line tooling.
+
+**Keywords:** IBM Z Xplore Advanced, PDS, USS, VSAM,
+Zowe CLI, COBOL, HTML
+
+**Proof / practice:** IBM Z Xplore Advanced badge earned
+on Credly, after the Concepts badge on 2026-12-05.
+
+**Next:** DB2 cursor processing and program-logic
+exercises, one topic at a time, with proof of work
+for each topic.
