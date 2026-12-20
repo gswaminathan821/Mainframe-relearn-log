@@ -15,7 +15,8 @@ Mainframe developer with 4 years of banking experience at Tata Consultancy Servi
 
 * IBM Z Xplore — Fundamentals track: complete
 * IBM Z Xplore — Concepts badge: earned (Credly), December 2026
-* Currently: Z Xplore Advanced challenges + COBOL relearn
+* IBM Z Xplore Advanced challenges - badge earned (Credly), December 2026
+* Currently relearning my TCS skills and code-along challenges
 
 ## Direction
 
