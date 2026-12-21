@@ -6,4 +6,4 @@
 
 **Built:** Earned the IBM Z Xplore Concepts badge on Credly and added it to my LinkedIn Licenses & certifications. Fundamentals track (including REXX1 and the Wrap Up) is complete.
 
-**Next:** Z Xplore Advanced challenges; start the COBOL relearn in earnest.
+**Next:** Completed — IBM Z Xplore Advanced badge earned 2026-12-20. See 2026-12-20-advanced-badge.md.
