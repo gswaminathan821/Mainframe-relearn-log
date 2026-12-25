@@ -11,6 +11,7 @@ bottom. One entry per topic, in my own words.
 | 2026-12-17 | Table search logic | Code-along exercises completed |
 | 2026-12-17 | Two-file matching logic | Code-along exercises completed |
 | 2026-12-20 | IBM Z Xplore Advanced badge | Badge earned on Credly |
+| 2026-12-24 | Control break, predict the output | Own variant program written and hand-traced (`predict-01-assignment.cbl`) |
 
 ---
 
@@ -163,3 +164,50 @@ on Credly, after the Concepts badge on 2026-12-05.
 **Next:** DB2 cursor processing and program-logic
 exercises, one topic at a time, with proof of work
 for each topic.
+
+---
+
+## 2026-12-24 — Control break, predict the output
+
+**What I learned:** I traced a complete control-break
+program (BRKSUM) by hand and extended it myself with a
+count of transactions per branch and a grand total. The
+final break after the loop is what prints the last
+branch, because inside the loop a branch only prints
+when the next branch arrives.
+
+**Key points:**
+- Print before reset: when the branch changes, print the
+  saved branch with its count and total first, then save
+  the new branch and reset count and total to zero.
+- The grand total is never reset; every record adds to
+  it, and it prints once after the final break.
+- Empty-file case: if no record was read, the save area
+  is still spaces, so an unguarded final break would
+  print a blank branch with a zero total. I guarded it:
+  `IF WS-SAVE-BRANCH NOT = SPACES`, so nothing prints
+  for an empty file.
+
+**Example trace:** Input EAST 40.00, EAST 60.00,
+WEST 30.00.
+- EAST 40.00 — first record, save EAST, count 1,
+  branch total 40.00, grand total 40.00.
+- EAST 60.00 — same branch, count 2,
+  branch total 100.00, grand total 100.00.
+- WEST 30.00 — branch changes, so EAST prints first
+  (count 2, total 100.00), count and branch total
+  reset, save WEST, count 1, branch total 30.00,
+  grand total 130.00.
+- End of file — final break prints WEST
+  (count 1, total 30.00), then TOTAL : 130.00.
+
+**Keywords:** control break, save area, final break,
+per-branch count, grand total, empty file guard
+
+**Proof / practice:** Traced a control-break COBOL
+program by hand and extended it with per-branch counts
+and a grand total in my own variant,
+`predict-01-assignment.cbl`, including the empty-file
+guard.
+
+**Next:** DB2 cursor processing.
