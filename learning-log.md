@@ -13,6 +13,7 @@ bottom. One entry per topic, in my own words.
 | 2026-12-20 | IBM Z Xplore Advanced badge | Badge earned on Credly |
 | 2026-12-24 | Control break, predict the output | Own variant program written and hand-traced (`predict-01-assignment.cbl`) |
 | 2026-12-25 | DB2 cursor processing | Own variant program written and hand-traced (`db2-01-assignment.cbl`) |
+| 2026-12-26 | GitHub Copilot in VS Code | Used Copilot to explain, test, and review my own COBOL program (`predict-01-assignment.cbl`) |
 
 ---
 
@@ -255,5 +256,44 @@ cursor with host variables and SQLCODE handling in my
 own variant, `db2-01-assignment.cbl`, adding a
 minimum-balance filter and a HIGH flag above 400, and
 traced the fetch loop by hand against sample rows.
+
+**Next:** DB2 single-row SELECT and COMMIT/ROLLBACK.
+
+---
+
+## 2026-12-26 — GitHub Copilot in VS Code
+
+**What I learned:** I used GitHub Copilot in VS Code to
+explain, test, and review my own control-break COBOL
+program, `predict-01-assignment.cbl`, and I checked every
+suggestion myself. Copilot explained the program
+correctly and found my empty-file guard,
+`IF WS-SAVE-BRANCH NOT = SPACES`.
+
+**Key points:**
+- Copilot suggested five test cases, including records
+  not sorted by branch. Unsorted input breaks the
+  control-break assumption, so the same branch prints as
+  separate subtotals.
+- I accepted one readability suggestion: adding a
+  control-break comment before the branch check, because
+  it makes the logic easier to follow.
+- I found a display-formatting point I had not noticed:
+  an amount declared with an implied decimal, such as
+  `PIC 9(7)V99`, does not print a decimal point on
+  DISPLAY. The `V` is for calculation, not printing. To
+  show the decimal point, I move the value to an edited
+  display field, such as `PIC ZZ,ZZ9.99`, before
+  displaying it. The file and calculation fields keep
+  the `V`.
+
+**Keywords:** GitHub Copilot, VS Code, code review,
+test cases, sorted input, implied decimal, edited
+picture, DISPLAY
+
+**Proof / practice:** Used Copilot to explain, test, and
+review my own COBOL program and judged each suggestion
+myself, including accepting the control-break comment
+suggestion because it was useful.
 
 **Next:** DB2 single-row SELECT and COMMIT/ROLLBACK.
