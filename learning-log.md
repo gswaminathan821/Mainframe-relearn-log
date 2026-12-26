@@ -12,6 +12,7 @@ bottom. One entry per topic, in my own words.
 | 2026-12-17 | Two-file matching logic | Code-along exercises completed |
 | 2026-12-20 | IBM Z Xplore Advanced badge | Badge earned on Credly |
 | 2026-12-24 | Control break, predict the output | Own variant program written and hand-traced (`predict-01-assignment.cbl`) |
+| 2026-12-25 | DB2 cursor processing | Own variant program written and hand-traced (`db2-01-assignment.cbl`) |
 
 ---
 
@@ -211,3 +212,48 @@ and a grand total in my own variant,
 guard.
 
 **Next:** DB2 cursor processing.
+
+---
+
+## 2026-12-25 — DB2 cursor processing
+
+**What I learned:** When a SELECT returns more than one
+row, I use a cursor. I declare the cursor with the
+SELECT, open it, and fetch one row at a time into host
+variables. After every SQL statement I check SQLCODE:
+0 means a row arrived, 100 means no more rows, and a
+negative code means an error that I report instead of
+continuing. When the fetch loop ends, I close the cursor.
+
+**Key points:**
+- A single SELECT INTO expects exactly one row; with
+  three accounts DB2 returns SQLCODE -811, so a cursor
+  is needed for many rows.
+- Host variables are COBOL fields used inside SQL,
+  written with a leading colon. Without the colon, DB2
+  looks for a table column with that name.
+- The WHERE clause filters before FETCH: only branch
+  AUST accounts at or above the minimum balance are
+  returned, in ACCOUNT_ID order because of ORDER BY.
+- SQLCODE 100 on the first FETCH means no matching
+  rows: no account lines print, count 0, total 0.
+
+**Example trace:** Sample rows A1002 AUST 250.00,
+B2001 BOST 900.00, A1001 AUST 500.00, A1003 AUST 125.00,
+with minimum balance 200.00.
+- A1001 500.00 HIGH — above 400, count 1, total 500.00.
+- A1002 250.00 — count 2, total 750.00.
+- A1003 is filtered out by the minimum balance and
+  B2001 by the branch. Next FETCH returns SQLCODE 100,
+  so ACCOUNTS: 2 and TOTAL: 750.00 print.
+
+**Keywords:** DB2 cursor, DECLARE, OPEN, FETCH, CLOSE,
+host variable, SQLCA, SQLCODE, SELECT INTO, ORDER BY
+
+**Proof / practice:** Wrote a COBOL program using a DB2
+cursor with host variables and SQLCODE handling in my
+own variant, `db2-01-assignment.cbl`, adding a
+minimum-balance filter and a HIGH flag above 400, and
+traced the fetch loop by hand against sample rows.
+
+**Next:** DB2 single-row SELECT and COMMIT/ROLLBACK.
