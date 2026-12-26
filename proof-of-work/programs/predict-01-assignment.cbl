@@ -17,9 +17,11 @@
        01  WS-FIRST-FLAG     PIC X VALUE 'Y'.
        01  WS-SAVE-BRANCH    PIC X(4) VALUE SPACES.
        01  WS-BRANCH-TOTAL   PIC 9(7)V99 VALUE 0.
+       01  WS-BRANCH-DISPLAY PIC 9(7).99.
        01  WS-GRAND-TOTAL    PIC 9(7)V99 VALUE 0.
+       01  WS-GRAND-DISPLAY  PIC 9(7).99.
        01  WS-BRANCH-COUNT   PIC 9(3) VALUE 0.
-       PROCEDURE DIVISION.
+       PROCEDURE DIVISION.      
        1000-MAIN.
            OPEN INPUT TRANS-FILE
            PERFORM UNTIL END-OF-FILE
@@ -30,7 +32,8 @@
            END-PERFORM
            IF WS-SAVE-BRANCH NOT = SPACES
                PERFORM 3000-PRINT-BREAK
-               DISPLAY 'TOTAL : ' WS-GRAND-TOTAL
+               MOVE WS-GRAND-TOTAL TO WS-GRAND-DISPLAY
+               DISPLAY 'TOTAL : ' WS-GRAND-DISPLAY
            END-IF
            CLOSE TRANS-FILE
            STOP RUN.
@@ -39,6 +42,7 @@
                MOVE TR-BRANCH TO WS-SAVE-BRANCH
                MOVE 'N' TO WS-FIRST-FLAG
            END-IF
+      * Control break: print totals when the branch changes.           
            IF TR-BRANCH NOT = WS-SAVE-BRANCH
                PERFORM 3000-PRINT-BREAK
                MOVE TR-BRANCH TO WS-SAVE-BRANCH
@@ -49,8 +53,9 @@
            ADD TR-AMOUNT TO WS-BRANCH-TOTAL
            ADD TR-AMOUNT TO WS-GRAND-TOTAL.
        3000-PRINT-BREAK.
+           MOVE WS-BRANCH-TOTAL TO WS-BRANCH-DISPLAY
            DISPLAY WS-SAVE-BRANCH ' ' WS-BRANCH-COUNT
-               ', Total ' WS-BRANCH-TOTAL.
+               ', Total ' WS-BRANCH-DISPLAY.
 
       * Example trace, hand-traced 2026-12-24:
       * Input: EAST 40.00, EAST 60.00, WEST 30.00
