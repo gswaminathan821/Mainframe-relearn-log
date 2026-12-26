@@ -285,7 +285,7 @@ correctly and found my empty-file guard,
   show the decimal point, I move the value to an edited
   display field, such as `PIC ZZ,ZZ9.99`, before
   displaying it. The file and calculation fields keep
-  the `V`.
+  the `V`. I changed the program to add edited display fields.
 
 **Keywords:** GitHub Copilot, VS Code, code review,
 test cases, sorted input, implied decimal, edited
