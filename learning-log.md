@@ -14,6 +14,7 @@ bottom. One entry per topic, in my own words.
 | 2026-12-24 | Control break, predict the output | Own variant program written and hand-traced (`predict-01-assignment.cbl`) |
 | 2026-12-25 | DB2 cursor processing | Own variant program written and hand-traced (`db2-01-assignment.cbl`) |
 | 2026-12-26 | GitHub Copilot in VS Code | Used Copilot to explain, test, and review my own COBOL program (`predict-01-assignment.cbl`) |
+| 2026-12-27 | DB2 single-row SELECT, COMMIT and ROLLBACK | Own withdrawal program written and hand-traced (`db2-02-assignment.cbl`) |
 
 ---
 
@@ -257,7 +258,7 @@ own variant, `db2-01-assignment.cbl`, adding a
 minimum-balance filter and a HIGH flag above 400, and
 traced the fetch loop by hand against sample rows.
 
-**Next:** DB2 single-row SELECT and COMMIT/ROLLBACK.
+**Next:** GitHub Copilot in VS Code, then DB2 single-row SELECT and COMMIT/ROLLBACK.
 
 ---
 
@@ -296,6 +297,64 @@ review my own COBOL program and judged each suggestion
 myself, including accepting the control-break comment
 suggestion because it was useful.
 
-**Next:** DB2 single-row SELECT and COMMIT/ROLLBACK.
+**Next:** DB2 single-row SELECT and COMMIT/ROLLBACK (done Dec 27, 2026).
 
-Dec 27, 2026 DB2 SELECT INTO, COMMIT/ROLLBACK withdrawal program, traced success and insufficient funds.
+---
+
+## 2026-12-27 — DB2 single-row SELECT, COMMIT and ROLLBACK
+
+**What I learned:** When I need exactly one row by its
+key, I use SELECT INTO and check SQLCODE after it:
+0 means the row was found, 100 means the account does
+not exist, and -811 means more than one row matched,
+which tells me a cursor is needed when many rows can
+return. A host variable is a Working-Storage field used
+inside SQL with a colon, such as `:HV-BALANCE`, and the
+colon is needed in the UPDATE too, as in
+`SET BALANCE = BALANCE - :WS-WITHDRAW`, so DB2 updates
+the stored balance rather than a stale copy.
+
+**Key points:**
+- COMMIT and ROLLBACK belong to INSERT, UPDATE and
+  DELETE work, not to SELECT INTO alone. A read-only
+  cursor does not need them; a cursor that updates does.
+- Related updates stay in one unit of work. I commit
+  only after every statement has succeeded, and I roll
+  back if any part fails, so the database never keeps
+  half a business action. In a transfer, the debit and
+  the credit come first and one COMMIT follows both.
+- COMMIT makes the change permanent and releases locks.
+  After COMMIT, ROLLBACK cannot undo it, so all checks
+  happen before the COMMIT and no success message prints
+  before it.
+- If the UPDATE fails, for example SQLCODE -911 for a
+  deadlock or timeout, I roll back and display the
+  failure instead of claiming the withdrawal was saved.
+- The WHERE clause on UPDATE limits the change to the
+  one account. Without it, every row would be updated.
+
+**Example trace:** Sample rows A1001 AUST 500.00 and
+A1003 AUST 125.00.
+- A1001, withdrawal 100.00: SELECT returns SQLCODE 0
+  with balance 500.00, which covers the withdrawal, so
+  UPDATE runs, COMMIT follows, and 400.00 is stored.
+- A1003, withdrawal 200.00: SELECT returns SQLCODE 0
+  with balance 125.00, which does not cover the
+  withdrawal, so INSUFFICIENT FUNDS prints, UPDATE does
+  not run, ROLLBACK ends the unit of work, and the
+  stored balance stays 125.00.
+
+**Keywords:** DB2, SELECT INTO, singleton select,
+SQLCODE 0, SQLCODE 100, SQLCODE -811, SQLCODE -911,
+host variable, UPDATE, WHERE, unit of work, COMMIT,
+ROLLBACK, locks
+
+**Proof / practice:** Wrote my own withdrawal variant,
+`db2-02-assignment.cbl`, with a balance check before
+the UPDATE, SQLCODE checked after SELECT and after
+UPDATE, COMMIT only on success, ROLLBACK on
+insufficient funds, not-found and failure, and traced
+the success and insufficient-funds cases by hand
+against sample rows.
+
+**Next:** CICS MAP, SEND/RECEIVE and COMMAREA.
